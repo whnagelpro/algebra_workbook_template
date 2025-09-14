@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra Adventure Workbook</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+        }
+        .page {
+            width: 8.5in; /* KDP US letter size */
+            height: 11in;
+            margin: 0 auto;
+            padding: 0.5in 0.25in 1in 0.5in; /* Lowered right margin */
+            box-sizing: border-box;
+            page-break-after: always;
+            position: relative;
+        }
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            text-align: center;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .problem-set, .example-set {
+            max-width: 600px;
+            margin-left: 0; /* Left aligned */
+            text-align: left; /* Ensure text is left aligned */
+        }
+        .intro-set {
+            max-width: 600px;
+            margin-left: 0;
+        }
+        .intro-set.intro {
+            text-align: left; /* Left align for introduction page */
+        }
+        .intro-set.toc {
+            text-align: left; /* Left align for TOC page */
+        }
+        .intro-set.toc p {
+            display: flex;
+            justify-content: space-between; /* Right-align page numbers */
+        }
+        .problem, .example {
+            margin: 20px 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .problem p, .example p, .intro-set p {
+            margin: 5px 0;
+        }
+        .work-space {
+            width: 100%;
+            height: 100px; /* Space for working out solutions */
+            background: white; /* Plain blank background */
+            margin-top: 10px;
+        }
+        .step {
+            margin-left: 20px;
+            font-style: italic;
+        }
+        .footer {
+            position: absolute;
+            bottom: 0.5in;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        .solution {
+            display: block; /* Make solutions visible in browser and print */
+        }
+        .solution p {
+            font-weight: bold;
+        }
+        .copyright, .dedication {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .dedication {
+            margin-top: 100px; /* Move dedication text down */
+        }
+        .intro-set.toc {
+            margin-top: 50px; /* Tab down TOC contents */
+        }
+        .intro-set.intro {
+            margin-top: 50px; /* Tab down intro contents */
+        }
+        @media print {
+            .page {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Algebra problem generators
+        function generateLinearEquation() {
+            let a;
+            do {
+                a = Math.floor(Math.random() * 10) + 1;
+            } while (a === 0 || a === 1); // Ensure a is neither 0 nor 1
+            let b;
+            do {
+                b = Math.floor(Math.random() * 41) - 20; // [-20, 20]
+            } while (b === 0);
+            const x = Math.floor(Math.random() * 10) - 5;
+            const c = a * x + b;
+            const signB = b >= 0 ? '+' : '-';
+            const absB = Math.abs(b);
+            const aStr = a === 1 ? '' : a;
+            return {
+                problem: `Solve for x: ${aStr}x ${signB} ${absB} = ${c}`,
+                solution: `x = ${x}`
+            };
+        }
+
+        function generateQuadraticEquation() {
+            let a = Math.floor(Math.random() * 5) + 1; // [1, 5]
+            let r1, r2, b, c;
+            do {
+                r1 = Math.floor(Math.random() * 21) - 10; // [-10, 10]
+                r2 = Math.floor(Math.random() * 21) - 10;
+                b = -a * (r1 + r2); // x coefficient
+                c = a * r1 * r2; // constant term
+            } while (b === 0 || Math.abs(b) > 20 || c === 0 || Math.abs(c) > 100);
+            const signB = b >= 0 ? '+' : '-';
+            const absB = Math.abs(b);
+            const signC = c >= 0 ? '+' : '-';
+            const absC = Math.abs(c);
+            const aStr = a === 1 ? '' : a;
+            const bStr = b === 1 ? '' : b === -1 ? '-' : absB;
+            return {
+                problem: `Solve for x: ${aStr}x² ${signB} ${bStr}x ${signC} ${absC} = 0`,
+                solution: `x = ${r1}, ${r2}`
+            };
+        }
+
+        function generateSystemOfEquations() {
+            let a1, b1, a2, b2;
+            do {
+                a1 = Math.floor(Math.random() * 5) + 1;
+            } while (a1 === 0 || a1 === 1);
+            do {
+                b1 = Math.floor(Math.random() * 5) + 1;
+            } while (b1 === 0 || b1 === 1);
+            do {
+                a2 = Math.floor(Math.random() * 5) + 1;
+            } while (a2 === 0 || a2 === 1);
+            do {
+                b2 = Math.floor(Math.random() * 5) + 1;
+            } while (b2 === 0 || b2 === 1);
+            const x = Math.floor(Math.random() * 10) - 5;
+            const y = Math.floor(Math.random() * 10) - 5;
+            const c1 = a1 * x + b1 * y;
+            const c2 = a2 * x + b2 * y;
+            const signB1 = b1 >= 0 ? '+' : '-';
+            const absB1 = Math.abs(b1);
+            const signB2 = b2 >= 0 ? '+' : '-';
+            const absB2 = Math.abs(b2);
+            const a1Str = a1 === 1 ? '' : a1;
+            const b1Str = b1 === 1 ? '' : b1 === -1 ? '-' : absB1;
+            const a2Str = a2 === 1 ? '' : a2;
+            const b2Str = b2 === 1 ? '' : b2 === -1 ? '-' : absB2;
+            return {
+                problem: `Solve the system for x and y: ${a1Str}x ${signB1} ${b1Str}y = ${c1}, ${a2Str}x ${signB2} ${b2Str}y = ${c2}`,
+                solution: `x = ${x}, y = ${y}`
+            };
+        }
+
+        function generateLinearInequality() {
+            let a;
+            do {
+                a = Math.floor(Math.random() * 10) + 1;
+            } while (a === 0 || a === 1); // Ensure a is neither 0 nor 1
+            let b;
+            do {
+                b = Math.floor(Math.random() * 41) - 20; // [-20, 20]
+            } while (b === 0);
+            const x = Math.floor(Math.random() * 10) - 5;
+            const c = a * x + b;
+            const operators = ['<', '>', '≤', '≥'];
+            const op = operators[Math.floor(Math.random() * 4)];
+            let solution;
+            if (op === '<') solution = `x < ${(c - b) / a}`;
+            else if (op === '>') solution = `x > ${(c - b) / a}`;
+            else if (op === '≤') solution = `x ≤ ${(c - b) / a}`;
+            else solution = `x ≥ ${(c - b) / a}`;
+            const signB = b >= 0 ? '+' : '-';
+            const absB = Math.abs(b);
+            const aStr = a === 1 ? '' : a;
+            return {
+                problem: `Solve the inequality for x: ${aStr}x ${signB} ${absB} ${op} ${c}`,
+                solution: solution
+            };
+        }
+
+        function generateFactoringPolynomial() {
+            let a = Math.floor(Math.random() * 5) + 1; // [1, 5]
+            let r1, r2, b, c;
+            do {
+                r1 = Math.floor(Math.random() * 21) - 10; // [-10, 10]
+                r2 = Math.floor(Math.random() * 21) - 10;
+                b = -a * (r1 + r2); // x coefficient
+                c = a * r1 * r2; // constant term
+            } while (b === 0 || Math.abs(b) > 20 || c === 0 || Math.abs(c) > 100);
+            const signB = b >= 0 ? '+' : '-';
+            const absB = Math.abs(b);
+            const signC = c >= 0 ? '+' : '-';
+            const absC = Math.abs(c);
+            const signR1 = r1 >= 0 ? '+' : '-';
+            const absR1 = Math.abs(r1);
+            const signR2 = r2 >= 0 ? '+' : '-';
+            const absR2 = Math.abs(r2);
+            const aStr = a === 1 ? '' : a;
+            const aSolStr = a === 1 ? '' : a;
+            const bStr = b === 1 ? '' : b === -1 ? '-' : absB;
+            return {
+                problem: `Factor the polynomial: ${aStr}x² ${signB} ${bStr}x ${signC} ${absC}`,
+                solution: `(${aSolStr}x ${signR1} ${absR1})(x ${signR2} ${absR2})`
+            };
+        }
+
+        // Generate front matter and example pages
+        let pagesHtml = '';
+        let pageNumber = 1;
+
+        // Copyright Page
+        pagesHtml += `
+            <div class="page">
+                <h1>Algebra Adventure Workbook</h1>
+                <div class="copyright">
+                    <p>Copyright © 2025 by Math Mastery Press</p>
+                    <p>All rights reserved. No part of this publication may be reproduced, distributed, or transmitted in any form or by any means without the prior written permission of the publisher, except in the case of brief quotations embodied in critical reviews and certain other noncommercial uses permitted by copyright law.</p>
+                    <p>Math Mastery Press</p>
+                    <p>First Edition, 2025</p>
+                </div>
+                <div class="footer">Page ${pageNumber++}</div>
+            </div>
+        `;
+
+        // Dedication Page
+        pagesHtml += `
+            <div class="page">
+                <h1>Algebra Adventure Workbook</h1>
+                <div class="dedication">
+                    <p>Dedicated to students and educators who strive for excellence in mathematics.</p>
+                </div>
+                <div class="footer">Page ${pageNumber++}</div>
+            </div>
+        `;
+
+        // Table of Contents Page
+        pagesHtml += `
+            <div class="page">
+                <h1>Algebra Adventure Workbook</h1>
+                <h2>Table of Contents</h2>
+                <div class="intro-set toc">
+                    <p>Step-by-Step Example Solutions <span>Pages 5–6</span></p>
+                    <p>Problem Sets <span>Pages 7–56</span></p>
+                    <p>Solutions <span>Pages 57–106</span></p>
+                </div>
+                <div class="footer">Page ${pageNumber++}</div>
+            </div>
+        `;
+
+        // Introduction Page
+        pagesHtml += `
+            <div class="page">
+                <h1>Algebra Adventure Workbook</h1>
+                <h2>Introduction</h2>
+                <div class="intro-set intro">
+                    <p>Welcome to the Algebra Adventure Workbook! This workbook is designed to help you master key algebra concepts through practice and clear examples. It includes two pages of step-by-step example solutions covering linear equations, quadratic equations, systems of equations, linear inequalities, and factoring polynomials. Following the examples, you will find 50 problem sets, each with five problems covering these topics, and corresponding solution pages to check your work. Use the blank spaces provided to show your work and build your skills. Happy learning!</p>
+                </div>
+                <div class="footer">Page ${pageNumber++}</div>
+            </div>
+        `;
+
+        // Example Page 1: Linear, Quadratic (a=1), System (Elimination), Inequality
+        pagesHtml += `
+            <div class="page">
+                <h1>Algebra Adventure Workbook</h1>
+                <h2>Step-by-Step Example Solutions (1 of 2)</h2>
+                <div class="example-set">
+                    <div class="example">
+                        <p>Linear Equation Example: Solve 2x + 3 = 7.</p>
+                        <p class="step">To solve this linear equation, first subtract 3 from both sides to isolate the term with the variable x. This step gives you 2x = 4.</p>
+                        <p class="step">Next, divide both sides by 2 to solve for x. The result is x = 2, which is the solution to the equation.</p>
+                    </div>
+                    <div class="example">
+                        <p>Quadratic Equation Example 1 (Leading Coefficient 1): Solve x² - 5x + 6 = 0.</p>
+                        <p class="step">To solve this quadratic equation, begin by factoring the expression into two binomials. The factors are (x - 2)(x - 3) = 0, chosen because -2 and -3 multiply to 6 and add to -5.</p>
+                        <p class="step">Then, set each factor equal to zero and solve for x. This gives x - 2 = 0 so x = 2, and x - 3 = 0 so x = 3. These are the two solutions.</p>
+                    </div>
+                    <div class="example">
+                        <p>System of Equations Example 1 (Elimination): Solve 2x + y = 5, x - y = 1.</p>
+                        <p class="step">To solve this system using elimination, add the two equations together to eliminate y: (2x + y) + (x - y) = 5 + 1, which simplifies to 3x = 6, so x = 2.</p>
+                        <p class="step">Substitute x = 2 into the second equation: 2 - y = 1, so y = 1. The solution is x = 2, y = 1.</p>
+                    </div>
+                    <div class="example">
+                        <p>Linear Inequality Example: Solve 3x - 2 > 7.</p>
+                        <p class="step">To solve this inequality, add 2 to both sides to isolate the term with x: 3x > 9.</p>
+                        <p class="step">Then, divide both sides by 3, remembering that dividing by a positive number does not change the inequality direction. The solution is x > 3.</p>
+                    </div>
+                </div>
+                <div class="footer">Page ${pageNumber++}</div>
+            </div>
+        `;
+
+        // Example Page 2: Quadratic (a=2), System (Substitution), Factoring (a=1, a=2)
+        pagesHtml += `
+            <div class="page">
+                <h1>Algebra Adventure Workbook</h1>
+                <h2>Step-by-Step Example Solutions (2 of 2)</h2>
+                <div class="example-set">
+                    <div class="example">
+                        <p>Quadratic Equation Example 2 (Leading Coefficient 2): Solve 2x² - 4x - 6 = 0.</p>
+                        <p class="step">To solve this quadratic equation, first factor out the common factor of 2: 2(x² - 2x - 3) = 0. Then, factor the quadratic inside: 2(x - 3)(x + 1) = 0.</p>
+                        <p class="step">Set each factor equal to zero: x - 3 = 0 so x = 3, and x + 1 = 0 so x = -1. These are the two solutions.</p>
+                    </div>
+                    <div class="example">
+                        <p>System of Equations Example 2 (Substitution): Solve x + 2y = 3, y = x - 1.</p>
+                        <p class="step">To solve this system using substitution, replace y in the first equation with x - 1 from the second equation: x + 2(x - 1) = 3.</p>
+                        <p class="step">Simplify: x + 2x - 2 = 3, so 3x = 5, x = 5/3. Then, y = (5/3) - 1 = 2/3. The solution is x = 5/3, y = 2/3.</p>
+                    </div>
+                    <div class="example">
+                        <p>Factoring Polynomial Example 1 (Leading Coefficient 1): Factor x² + 4x + 4.</p>
+                        <p class="step">To factor this polynomial, look for two numbers that multiply to the constant term 4 and add to the coefficient of x, which is 4. Those numbers are 2 and 2.</p>
+                        <p class="step">Write the factored form as (x + 2)(x + 2), which is a perfect square trinomial. This is the complete factorization.</p>
+                    </div>
+                    <div class="example">
+                        <p>Factoring Polynomial Example 2 (Leading Coefficient 2): Factor 2x² + 4x + 2.</p>
+                        <p class="step">To factor this polynomial, first factor out the greatest common factor of 2: 2(x² + 2x + 1).</p>
+                        <p class="step">Then, factor the quadratic inside: 2(x + 1)(x + 1), which is the complete factorization.</p>
+                    </div>
+                </div>
+                <div class="footer">Page ${pageNumber++}</div>
+            </div>
+        `;
+
+        // Generate 50 problem pages and store problems
+        let pagesHtmlProblem = '';
+        let pageNumberProblem = 7; // Start at page 7
+        let problemSets = [];
+        for (let i = 1; i <= 50; i++) {
+            let problems = [];
+            const topics = [
+                generateLinearEquation(),
+                generateQuadraticEquation(),
+                generateSystemOfEquations(),
+                generateLinearInequality(),
+                generateFactoringPolynomial()
+            ];
+            topics.forEach((topic, j) => {
+                problems.push(`<div class="problem"><p>${j + 1}. ${topic.problem}</p><div class="work-space"></div></div>`);
+            });
+            problemSets.push(topics); // Store the generated problems
+            pagesHtmlProblem += `
+                <div class="page">
+                    <h1>Algebra Adventure Workbook</h1>
+                    <h2>Problem Set #${i}</h2>
+                    <div class="problem-set">${problems.join('')}</div>
+                    <div class="footer">Page ${pageNumberProblem++}</div>
+                </div>
+            `;
+        }
+
+        // Generate 50 solution pages using stored problems
+        let pagesHtmlSolution = '';
+        let pageNumberSolution = 57; // Start at page 57
+        for (let i = 0; i < 50; i++) {
+            let solutions = [];
+            const topics = problemSets[i]; // Reuse the same problems
+            topics.forEach((topic, j) => {
+                solutions.push(`<div class="problem"><p>${j + 1}. ${topic.problem}</p><p>Solution: ${topic.solution}</p></div>`);
+            });
+            pagesHtmlSolution += `
+                <div class="page solution">
+                    <h1>Algebra Adventure Workbook - Solutions</h1>
+                    <h2>Solutions for Problem Set #${i + 1}</h2>
+                    <div class="problem-set">${solutions.join('')}</div>
+                    <div class="footer">Page ${pageNumberSolution++}</div>
+                </div>
+            `;
+        }
+
+        // Append front matter, problem pages, then solution pages
+        pagesHtml += pagesHtmlProblem + pagesHtmlSolution;
+        document.body.innerHTML = pagesHtml;
+    </script>
+</body>
+</html>
